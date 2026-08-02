@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Management System - Login</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-form">
+            <h2>Invoice Management System</h2>
+            <h3>Login</h3>
+            
+            <% if (request.getAttribute("errorMessage") != null) { %>
+                <div class="error-message">
+                    <%= request.getAttribute("errorMessage") %>
+                </div>
+            <% } %>
+            
+            <form action="LoginServlet" method="post">
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number:</label>
+                    <input type="text" id="rollNumber" name="rollNumber" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="submit" value="Login" class="btn-primary">
+                </div>
+            </form>
+            
+            <p class="info">Note: Enter your roll number as both username and password</p>
+        </div>
+    </div>
+</body>
+</html>
